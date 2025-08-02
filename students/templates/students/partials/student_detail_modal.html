@@ -1,0 +1,12 @@
+<div class="modal-header">
+    <h5 class="modal-title">Student Details</h5>
+    <button class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body">
+    <ul class="list-group">
+        <li class="list-group-item"><strong>Name:</strong> {{ student.name }}</li>
+        <li class="list-group-item"><strong>Roll No:</strong> {{ student.roll_no }}</li>
+        <li class="list-group-item"><strong>Grade:</strong> {{ student.grade }}</li>
+        <li class="list-group-item"><strong>Status:</strong> {{ student.is_active|yesno:'Active,Inactive' }}</li>
+    </ul>
+</div>

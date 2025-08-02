@@ -1,0 +1,37 @@
+{% extends 'students/base.html' %}
+ 
+{% block content %}
+<div class="card shadow-sm">
+<div class="card-header bg-info text-white">
+<h5 class="mb-0">Student Details</h5>
+</div>
+<div class="card-body">
+<ul class="list-group list-group-flush">
+<li class="list-group-item">
+<strong>Name:</strong> {{ student.name }}
+</li>
+<li class="list-group-item">
+<strong>Roll No:</strong> {{ student.roll_no }}
+</li>
+<li class="list-group-item">
+<strong>Grade:</strong> {{ student.grade }}
+</li>
+<li class="list-group-item">
+<strong>Status:</strong>
+<span class="badge bg-{{ student.is_active|yesno:'success,danger' }}">
+
+                    {{ student.is_active|yesno:'Active,Inactive' }}
+</span>
+</li>
+</ul>
+<div class="mt-3">
+<a href="{% url 'student_edit' student.pk %}" class="btn btn-warning">Edit</a>
+<a href="{% url 'student_delete' student.pk %}" class="btn btn-danger">Delete</a>
+<a href="{% url 'student_list' %}" class="btn btn-secondary">Back</a>
+</div>
+</div>
+</div>
+
+{% endblock %}
+
+ 

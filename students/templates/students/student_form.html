@@ -1,0 +1,44 @@
+{% extends 'students/base.html' %}
+{% block content %}
+<h2>Student List</h2>
+<div class="mb-3 d-flex justify-content-between align-items-center">
+    <input id="searchInput" class="form-control w-50" placeholder="Search students...">
+    <a href="{% url 'student_add' %}" class="btn btn-primary modal-link">Add Student</a>
+</div>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Name</th><th>Roll No</th><th>Grade</th><th>Status</th><th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for student in students %}
+        <tr>
+            <td>{{ student.name }}</td>
+            <td>{{ student.roll_no }}</td>
+            <td>{{ student.grade }}</td>
+            <td>
+                <span class="badge bg-{{ student.is_active|yesno:'success,danger' }}">
+                    {{ student.is_active|yesno:'Active,Inactive' }}
+                </span>
+            </td>
+            <td>
+                <a href="{% url 'student_detail' student.pk %}" class="btn btn-sm btn-info modal-link">View</a>
+                <a href="{% url 'student_edit' student.pk %}" class="btn btn-sm btn-warning modal-link">Edit</a>
+                <a href="{% url 'student_delete' student.pk %}" class="btn btn-sm btn-danger modal-link">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+ 
+<script>
+document.getElementById('searchInput').addEventListener('keyup', function () {
+    const term = this.value.toLowerCase();
+    document.querySelectorAll('tbody tr').forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(term) ? '' : 'none';
+    });
+});
+</script>
+{% endblock %}
+ 

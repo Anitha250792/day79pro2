@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: student-record-manager
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn student_record_manager.wsgi:application
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: student_record_manager.settings
+      - key: PYTHON_VERSION
+        value: 3.10
